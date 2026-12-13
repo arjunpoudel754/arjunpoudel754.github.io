@@ -210,7 +210,7 @@ function PdfPageCanvas({ pdfDoc, pageNumber, containerWidth, zoom }) {
 
     return () => {
       cancelled = true;
-      if (renderTask) {
+      if (renderTask && typeof renderTask.cancel === 'function') {
         renderTask.cancel();
       }
     };
@@ -296,7 +296,12 @@ export function ResumeModal({ isOpen, onClose }) {
         loadingTask = pdfjsLib.getDocument({ data: buffer });
         const doc = await loadingTask.promise;
         if (cancelled) {
-          await doc.destroy();
+          if (typeof doc?.cleanup === 'function') {
+            doc.cleanup();
+          }
+          if (loadingTask && typeof loadingTask.destroy === 'function') {
+            Promise.resolve(loadingTask.destroy()).catch(() => {});
+          }
           return;
         }
 
@@ -321,11 +326,11 @@ export function ResumeModal({ isOpen, onClose }) {
 
     return () => {
       cancelled = true;
-      if (loadingTask) {
-        loadingTask.destroy().catch(() => {});
+      if (loadedDocument && typeof loadedDocument.cleanup === 'function') {
+        loadedDocument.cleanup();
       }
-      if (loadedDocument) {
-        loadedDocument.destroy().catch(() => {});
+      if (loadingTask && typeof loadingTask.destroy === 'function') {
+        Promise.resolve(loadingTask.destroy()).catch(() => {});
       }
     };
   }, [isOpen]);
