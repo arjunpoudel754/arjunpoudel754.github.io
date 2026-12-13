@@ -1,0 +1,876 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soe Myint — Mobile Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c400abafef791cd2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080B16',
+        'surface-secondary': '#0D1220',
+        'surface-card': '#11182A',
+        'on-surface': '#F1F5F9',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#263149',
+        'electric-violet': '#8B5CF6',
+        'on-electric-violet': '#080B16',
+        'electric-violet-deep': '#6D3BD7',
+        'on-electric-violet-deep': '#FFFFFF',
+        'neon-cyan': '#22D3EE',
+        'on-neon-cyan': '#080B16',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'secondary-container': '#00363E',
+        'on-secondary-container': '#A2EEFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'section-mobile': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '500ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-1 { animation: floatAlt 4.2s ease-in-out infinite; }
+    .animate-float-2 { animation: floatReverse 4.8s ease-in-out infinite 0.5s; }
+    .animate-float-3 { animation: floatAlt 5.2s ease-in-out infinite 1s; }
+    .animate-float-4 { animation: floatReverse 4.5s ease-in-out infinite 1.4s; }
+    .animate-float-5 { animation: floatAlt 5.8s ease-in-out infinite 0.8s; }
+    .typing-caret { animation: blinkCaret 0.9s infinite; }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lang-bar-fill {
+      width: 0%;
+      transition: width 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    dialog::backdrop {
+      background: rgba(8, 11, 22, 0.82);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow, .animate-float-1, .animate-float-2, .animate-float-3, .animate-float-4, .animate-float-5 {
+        animation: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-violet-deep selection:text-on-electric-violet-deep overflow-x-hidden pb-24">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-[60] bg-surface-secondary/60">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-electric-violet-deep via-electric-violet to-neon-cyan transition-none"></div>
+  </div>
+
+  <!-- Mobile Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-surface-secondary/85 backdrop-blur-md border-b border-outline">
+    <div class="px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm">
+      <a href="#home" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan rounded">
+        <span class="w-10 h-10 rounded flex items-center justify-center bg-gradient-to-br from-electric-violet to-neon-cyan text-on-neon-cyan font-headline text-title-md shadow-md">
+          SM
+        </span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#contact" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-electric-violet-deep text-on-electric-violet-deep shadow-md">
+          <span data-design-text-token="label-lg" class="text-label-lg">Hire Me</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded border border-outline bg-surface-card text-on-surface hover:border-neon-cyan hover:text-neon-cyan">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <div id="mobile-menu" class="hidden border-t border-outline bg-surface-secondary/95 backdrop-blur-md">
+      <nav aria-label="Mobile navigation" class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#home" data-mobile-link class="py-2.5 px-gutter-sm rounded text-label-lg text-neon-cyan bg-surface-card/60">Home</a>
+        <a href="#about" data-mobile-link class="py-2.5 px-gutter-sm rounded text-label-lg text-on-surface-muted hover:text-neon-cyan">About</a>
+        <a href="#skills" data-mobile-link class="py-2.5 px-gutter-sm rounded text-label-lg text-on-surface-muted hover:text-neon-cyan">Skills</a>
+        <a href="#achievements" data-mobile-link class="py-2.5 px-gutter-sm rounded text-label-lg text-on-surface-muted hover:text-neon-cyan">Achievements</a>
+        <a href="#projects" data-mobile-link class="py-2.5 px-gutter-sm rounded text-label-lg text-on-surface-muted hover:text-neon-cyan">Projects</a>
+        <a href="#vision" data-mobile-link class="py-2.5 px-gutter-sm rounded text-label-lg text-on-surface-muted hover:text-neon-cyan">Vision</a>
+        <a href="#contact" data-mobile-link class="py-2.5 px-gutter-sm rounded text-label-lg text-on-surface-muted hover:text-neon-cyan">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="bg-surface py-section-mobile">
+      <div class="px-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Portrait & Floating Tech Badges -->
+        <div class="flex items-center justify-center pt-gutter-sm">
+          <div class="relative w-60 h-60 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-electric-violet-deep/30 via-primary-container/40 to-neon-cyan/30 blur-2xl"></div>
+
+            <div class="animate-float-slow relative w-52 h-52 rounded-full p-1 bg-gradient-to-br from-electric-violet via-electric-violet-deep to-neon-cyan shadow-2xl">
+              <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-surface-card to-surface-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqVZUFQORQpMiXsVskwFzYSmUD2CqpzBzZ9mlJ2yDBBxFM1nuEOQOpikT3T2MlqxMspqmcB_9pikEHXuqFjqe0z4MyacW5nwTQrdEduTMCXAuJdTtSqv8TLTMtOJih8PlOUlQ5kxjikgL5A-nf8wauEQ19tOY5BD-RhEZgm6gf4zT5RlccBbArFaC9CvYdNmsNxXjLYmuJ-r1QWLGeoDZeVoFKqBmWzfY-2smGoLmIv4Pk6SDmwy8hEB4" alt="Portrait of Soe Myint" class="w-full h-full object-cover object-top scale-105" data-stitch-original-src="8c3b87602f9b928f===../../uploads/portrait-3453b6.png">
+              </div>
+            </div>
+
+            <div class="animate-float-1 absolute -top-1 left-1 px-2.5 py-1 rounded bg-surface-card/90 backdrop-blur-md border border-outline font-mono text-mono-sm text-neon-cyan">
+              &lt;/&gt;
+            </div>
+            <div class="animate-float-2 absolute top-6 -right-2 px-2.5 py-1 rounded bg-surface-card/90 backdrop-blur-md border border-outline font-mono text-mono-sm text-on-primary-container">
+              { }
+            </div>
+            <div class="animate-float-3 absolute bottom-8 -left-2 px-2.5 py-1 rounded bg-surface-card/90 backdrop-blur-md border border-outline font-mono text-mono-sm text-neon-cyan">
+              JS
+            </div>
+            <div class="animate-float-4 absolute -bottom-1 left-12 p-2 rounded-full bg-surface-card/90 backdrop-blur-md border border-outline" title="Python">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M11.9 2C7.4 2 7.7 3.9 7.7 3.9L7.7 5.9H12V6.6H5.8C5.8 6.6 3 6.3 3 10.9C3 15.5 5.4 15.3 5.4 15.3H7V13.1C7 13.1 6.9 10.7 9.4 10.7H14.1C14.1 10.7 16.5 10.7 16.5 8.4V4.4C16.5 4.4 16.9 2 11.9 2ZM9.4 3.4C9.9 3.4 10.3 3.8 10.3 4.3C10.3 4.8 9.9 5.2 9.4 5.2C8.9 5.2 8.5 4.8 8.5 4.3C8.5 3.8 8.9 3.4 9.4 3.4Z" fill="#22D3EE"></path>
+                <path d="M12.1 22C16.6 22 16.3 20.1 16.3 20.1V18.1H12V17.4H18.2C18.2 17.4 21 17.7 21 13.1C21 8.5 18.6 8.7 18.6 8.7H17V10.9C17 10.9 17.1 13.3 14.6 13.3H9.9C9.9 13.3 7.5 13.3 7.5 15.6V19.6C7.5 19.6 7.1 22 12.1 22ZM14.6 20.6C14.1 20.6 13.7 20.2 13.7 19.7C13.7 19.2 14.1 18.8 14.6 18.8C15.1 18.8 15.5 19.2 15.5 19.7C15.5 20.2 15.1 20.6 14.6 20.6Z" fill="#8B5CF6"></path>
+              </svg>
+            </div>
+            <div class="animate-float-5 absolute bottom-4 right-0 p-2 rounded-full bg-surface-card/90 backdrop-blur-md border border-outline" title="React">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="2.1" fill="#22D3EE"></circle>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#22D3EE" stroke-width="1.4"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" stroke="#22D3EE" stroke-width="1.4"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" stroke="#22D3EE" stroke-width="1.4"></ellipse>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Intro -->
+        <div class="flex flex-col gap-gutter-sm">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan">Hi, I am</p>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile bg-gradient-to-r from-on-surface via-on-primary-container to-neon-cyan bg-clip-text text-transparent">
+            Soe Myint
+          </h1>
+
+          <div class="min-h-[28px] flex items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-on-surface-muted">&gt;_</span>
+            <span id="typed-role" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">B.Tech, CSE Student</span>
+            <span class="typing-caret font-mono text-mono-sm text-neon-cyan">|</span>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty pt-gutter-xs">
+            Crafting responsive web applications, cross-platform Flutter experiences, and practical software built for real-world impact.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm">
+            <button id="hero-view-cv" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded border border-outline bg-surface-card text-on-surface hover:border-neon-cyan hover:text-neon-cyan">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">View CV</span>
+            </button>
+
+            <a href="../../uploads/soemyint_resume-dd1573.pdf" download="SoeMyint_Resume.pdf" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded bg-electric-violet-deep text-on-electric-violet-deep shadow-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Download CV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Statistics Strip -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+            <span id="stat-experience" data-design-text-token="headline-md" class="font-headline text-headline-md text-neon-cyan tabular-nums">1+</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Years Exp.</span>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+            <span id="stat-projects" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-container tabular-nums">3</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Projects</span>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-neon-cyan tabular-nums">8.3</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">CGPA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="bg-surface-secondary py-section-mobile border-t border-outline">
+      <div class="px-gutter-lg space-y-gutter-lg">
+        <div class="space-y-gutter-sm reveal-on-scroll">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">A Little About Me</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+            Motivated B.Tech CSE student at Parul University passionate about full-stack web engineering, mobile apps, and building practical digital products.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-md reveal-on-scroll">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md shrink-0" aria-hidden="true">location_on</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Current Location</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Vadodara, Gujarat, India</p>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-md reveal-on-scroll">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md shrink-0" aria-hidden="true">home_pin</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hometown</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Yangon, Myanmar</p>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-md reveal-on-scroll">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md shrink-0" aria-hidden="true">public</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nationality</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Myanmar (Burmese)</p>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-md reveal-on-scroll">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md shrink-0" aria-hidden="true">school</span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Education</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">B.Tech CSE, Parul University</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Languages -->
+        <div class="space-y-gutter-sm pt-gutter-xs">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface reveal-on-scroll">Languages</h3>
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">English <span class="text-label-sm text-on-surface-muted font-normal">• Fluent</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">80%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-secondary overflow-hidden">
+                <div class="lang-bar-fill h-full rounded-full bg-gradient-to-r from-electric-violet-deep to-neon-cyan" data-progress="80"></div>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Burmese <span class="text-label-sm text-on-surface-muted font-normal">• Native</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">100%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-secondary overflow-hidden">
+                <div class="lang-bar-fill h-full rounded-full bg-gradient-to-r from-electric-violet-deep to-neon-cyan" data-progress="100"></div>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nepali <span class="text-label-sm text-on-surface-muted font-normal">• Native</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">100%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-secondary overflow-hidden">
+                <div class="lang-bar-fill h-full rounded-full bg-gradient-to-r from-electric-violet-deep to-neon-cyan" data-progress="100"></div>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hindi <span class="text-label-sm text-on-surface-muted font-normal">• Fluent</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">80%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-secondary overflow-hidden">
+                <div class="lang-bar-fill h-full rounded-full bg-gradient-to-r from-electric-violet-deep to-neon-cyan" data-progress="80"></div>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-card border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">French <span class="text-label-sm text-on-surface-muted font-normal">• Learning</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan tabular-nums">20%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-secondary overflow-hidden">
+                <div class="lang-bar-fill h-full rounded-full bg-gradient-to-r from-electric-violet-deep to-neon-cyan" data-progress="20"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="bg-surface py-section-mobile border-t border-outline">
+      <div class="px-gutter-lg space-y-gutter-lg">
+        <div class="space-y-gutter-xs reveal-on-scroll">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">My Technical Arsenal</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Core languages, frameworks, and databases I build with.</p>
+        </div>
+
+        <div class="space-y-gutter-md">
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-lg space-y-gutter-md reveal-on-scroll">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-on-primary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Programming Languages</h3>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">C</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">C++</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Python</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Java</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">JavaScript</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">HTML5</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">CSS3</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Dart</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-lg space-y-gutter-md reveal-on-scroll">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Frameworks &amp; Technologies</h3>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">React</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Angular</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Flask</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Django</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Node.js</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Express</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Flutter</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-lg space-y-gutter-md reveal-on-scroll">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-on-primary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">database</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Databases</h3>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">MySQL</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">MongoDB</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">Firebase</span>
+              <span class="px-3 py-1 rounded-full bg-surface-secondary border border-outline font-mono text-mono-sm text-on-surface">SQLite</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="space-y-gutter-sm pt-gutter-xs">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface reveal-on-scroll">Soft Skills</h3>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded-md bg-surface-secondary border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">forum</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Communication</h4>
+            </div>
+            <div class="rounded-md bg-surface-secondary border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">flag</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Leadership</h4>
+            </div>
+            <div class="rounded-md bg-surface-secondary border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">groups</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Collaboration</h4>
+            </div>
+            <div class="rounded-md bg-surface-secondary border border-outline p-gutter-md flex flex-col gap-gutter-xs reveal-on-scroll">
+              <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">co_present</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Teaching</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="bg-surface-secondary py-section-mobile border-t border-outline">
+      <div class="px-gutter-lg space-y-gutter-lg">
+        <div class="space-y-gutter-xs reveal-on-scroll">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Milestones &amp; Achievements</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Verified certifications and academic milestones.</p>
+        </div>
+
+        <div class="relative pl-8 space-y-gutter-lg">
+          <div class="absolute left-3 top-0 bottom-0 w-0.5 bg-outline"></div>
+          <div id="timeline-progress-line" class="absolute left-3 top-0 w-0.5 h-0 bg-gradient-to-b from-electric-violet via-electric-violet-deep to-neon-cyan transition-all duration-300"></div>
+
+          <div class="relative reveal-on-scroll">
+            <span class="absolute -left-[26px] top-5 w-3.5 h-3.5 rounded-full bg-neon-cyan border-2 border-surface-secondary"></span>
+            <article class="rounded-md bg-surface-card border border-outline p-gutter-lg space-y-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">workspace_premium</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan">JUL 2026</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Unlox — Mobile App Development</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Completed Flutter internship and built SmartInterestX.</p>
+              <a href="https://bit.ly/4juX6RM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-neon-cyan pt-1">
+                <span data-design-text-token="label-lg" class="text-label-lg">View Certificate</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+          </div>
+
+          <div class="relative reveal-on-scroll">
+            <span class="absolute -left-[26px] top-5 w-3.5 h-3.5 rounded-full bg-electric-violet border-2 border-surface-secondary"></span>
+            <article class="rounded-md bg-surface-card border border-outline p-gutter-lg space-y-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-on-primary-container text-title-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan">SEP 2025</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Be10X — AI Tools Workshop</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Hands-on AI productivity and automation workflows.</p>
+              <a href="https://bit.ly/4A3ygi2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-neon-cyan pt-1">
+                <span data-design-text-token="label-lg" class="text-label-lg">View Certificate</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="bg-surface py-section-mobile border-t border-outline">
+      <div class="px-gutter-lg space-y-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm reveal-on-scroll">
+          <div>
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Things I&#39;ve Built</h2>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="carousel-prev" type="button" aria-label="Previous project" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-card text-on-surface hover:border-neon-cyan hover:text-neon-cyan">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </button>
+            <button id="carousel-next" type="button" aria-label="Next project" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline bg-surface-card text-on-surface hover:border-neon-cyan hover:text-neon-cyan">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-project-card-slot"></div>
+        <div id="carousel-dots" class="flex items-center justify-center gap-gutter-sm"></div>
+      </div>
+    </section>
+
+    <!-- VISION SECTION -->
+    <section id="vision" class="bg-surface-secondary py-section-mobile border-t border-outline">
+      <div class="px-gutter-lg space-y-gutter-lg">
+        <div class="space-y-gutter-xs reveal-on-scroll">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Where I See Myself</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">A long-term roadmap of engineering and mentorship.</p>
+        </div>
+
+        <div class="space-y-gutter-sm">
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md space-y-gutter-xs reveal-on-scroll">
+            <span data-design-text-token="mono-sm" class="inline-block px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">After 5 Years</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">A skilled software engineer contributing to impactful real-world products, continuously improving my technical expertise.</p>
+          </article>
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md space-y-gutter-xs reveal-on-scroll">
+            <span data-design-text-token="mono-sm" class="inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">After 10 Years</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">An experienced technology professional leading projects, mentoring developers, and building innovative solutions.</p>
+          </article>
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md space-y-gutter-xs reveal-on-scroll">
+            <span data-design-text-token="mono-sm" class="inline-block px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">After 20 Years</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">A technology leader or entrepreneur creating meaningful products and contributing to the technology community.</p>
+          </article>
+          <article class="rounded-md bg-surface-card border border-outline p-gutter-md space-y-gutter-xs reveal-on-scroll">
+            <span data-design-text-token="mono-sm" class="inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">After Retirement</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Sharing my knowledge, mentoring young developers, teaching, and contributing to society through technology and education.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="bg-surface py-section-mobile border-t border-outline">
+      <div class="px-gutter-lg space-y-gutter-lg">
+        <div class="space-y-gutter-xs reveal-on-scroll">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Let&#39;s Build Together</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Open to internships and full-stack collaborations.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="https://www.linkedin.com/in/soe-myint-860b6b350/" target="_blank" rel="noopener noreferrer" class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-sm hover:border-neon-cyan">
+            <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">work</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">LinkedIn</span>
+          </a>
+          <a href="https://github.com/arjunpoudel754" target="_blank" rel="noopener noreferrer" class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-sm hover:border-neon-cyan">
+            <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">code</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">GitHub</span>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-sm hover:border-neon-cyan">
+            <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Instagram</span>
+          </a>
+          <a href="mailto:arjunpoudel754@gmail.com" class="rounded-md bg-surface-card border border-outline p-gutter-md flex items-center gap-gutter-sm hover:border-neon-cyan">
+            <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">mail</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Email</span>
+          </a>
+        </div>
+
+        <form id="contact-form" class="rounded-md bg-surface-card border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">Subject</span>
+            <input id="contact-subject" type="text" required placeholder="Internship Opportunity" class="w-full rounded bg-surface-secondary border border-outline px-gutter-md py-2.5 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">Message</span>
+            <textarea id="contact-message" rows="4" required placeholder="Write your message..." class="w-full rounded bg-surface-secondary border border-outline px-gutter-md py-2.5 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none"></textarea>
+          </label>
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-electric-violet-deep text-on-electric-violet-deep shadow-lg">
+            <span data-design-text-token="label-lg" class="text-label-lg">Contact Me</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-secondary border-t border-outline py-gutter-lg px-gutter-lg flex flex-col items-center gap-gutter-sm text-center">
+    <span class="w-8 h-8 rounded flex items-center justify-center bg-gradient-to-br from-electric-violet to-neon-cyan text-on-neon-cyan font-headline text-label-lg">SM</span>
+    <span data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Designed &amp; Built by Soe Myint • © 2026</span>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-surface-card/90 backdrop-blur-md border border-outline text-on-surface shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-state-change hover:border-neon-cyan hover:text-neon-cyan">
+    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <!-- Project Details Modal -->
+  <dialog id="project-modal" aria-labelledby="project-modal-title" class="w-[calc(100%-32px)] max-w-md rounded-lg bg-surface-card/95 backdrop-blur-xl border border-outline text-on-surface p-gutter-lg shadow-2xl m-auto">
+    <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+      <div>
+        <h2 id="project-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Project Title</h2>
+        <p id="project-modal-stack" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan mt-1">Tech Stack</p>
+      </div>
+      <button id="project-modal-close" type="button" aria-label="Close project details" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline bg-surface-secondary text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="rounded-md bg-surface-secondary border border-outline overflow-hidden mb-gutter-md">
+      <div class="relative h-44 flex items-center justify-center">
+        <img id="project-modal-image" src alt class="w-full h-full object-cover opacity-80">
+        <div class="absolute inset-0 bg-surface/50 flex flex-col items-center justify-center gap-1">
+          <span class="w-12 h-12 rounded-full bg-surface-card/90 border border-neon-cyan flex items-center justify-center text-neon-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+          </span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-on-surface">Demo Video Placeholder</span>
+        </div>
+      </div>
+    </div>
+    <p id="project-modal-desc" data-design-text-token="body-md" class="text-body-md text-on-surface-muted mb-gutter-md"></p>
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+      <a id="project-modal-github" href="https://github.com/arjunpoudel754" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-2 rounded border border-outline text-on-surface">
+        <span data-design-text-token="label-lg" class="text-label-lg">GitHub</span>
+      </a>
+      <a id="project-modal-demo" href="#projects" class="px-gutter-md py-2 rounded bg-electric-violet-deep text-on-electric-violet-deep">
+        <span data-design-text-token="label-lg" class="text-label-lg">Live Demo</span>
+      </a>
+    </footer>
+  </dialog>
+
+  <!-- Resume Modal -->
+  <dialog id="resume-modal" aria-labelledby="resume-modal-title" class="w-[calc(100%-32px)] max-w-md rounded-lg bg-surface-card/95 backdrop-blur-xl border border-outline text-on-surface p-gutter-lg shadow-2xl m-auto">
+    <header class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+      <h2 id="resume-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Resume Preview</h2>
+      <button id="resume-modal-close" type="button" aria-label="Close resume preview" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline bg-surface-secondary text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="rounded-md overflow-hidden border border-outline bg-surface-secondary h-[60vh]">
+      <iframe src="../../uploads/soemyint_resume-dd1573.pdf" title="Soe Myint Resume PDF" class="w-full h-full"></iframe>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="2ed036743a05f58c===../../images/project_smartinterestx.jpg|||adc8c60c51120b5f===../../images/project_officeease.jpg|||df84d17f6b4fe4c5===../../images/project_portfolio.jpg">
+    (function () {
+      const projects = [
+        {
+          title: "SmartInterestX",
+          stack: "Flutter • Dart • Firebase",
+          shortDesc: "Mobile app to lend and borrow money with automated interest calculation.",
+          fullDesc: "Built during my Unlox Mobile App Development internship, SmartInterestX streamlines personal lending and borrowing with automated interest calculation, transaction history, and screenshot uploads synced with Firebase.",
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrCgwLEEt4b3Qq4mTyFRrRaGY9MYxYYMe4mOrPqplTYId6F38j2MRwfSUUMtCfQG1Brob-Yx4xyCf4aVtLy9JCL14lSiH-wD8PE47t3rl6tdH51-NKaUBSREsmX9XRnMSi_qG8c4Ya1G2khkzGHskHSVOMltfaAozdoQ7SZ30y1jaIQGOyTMvbd_BLfzSApIQeky2ngdASSLchbOesidEfkBwDLNE-dWBBn8Zybd77c3ZEEcdV7NsP1ns2_PQ3Do5Q",
+          github: "https://github.com/arjunpoudel754",
+          demo: "#projects"
+        },
+        {
+          title: "OfficeEase",
+          stack: "Python • Django • SQLite",
+          shortDesc: "Localized e-learning platform for MS Office tools in Hindi and Burmese.",
+          fullDesc: "OfficeEase empowers non-English speakers to master MS Office tools for daily accounting and record keeping with localized tutorials in Hindi and Burmese.",
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrCrVcLtpndDyU4_JuLkNQCXtwitw693mYT1gg6nHTVSVy_umfVB8MsngpJjWF6EQ6It0U68Fjgfsj4_UbT7IuVB97SUAyXOp-h59YDvCwWqn9wYnOBGurgoiAGz4WUTLS-Y8jVsBNzF3tNbN88puaA-PxANrFsADmR3Ct1cQ-NOa-YcNEfz34ETF5NGKTindrmvp4UKSzRcglq-emvXgsatSUNJauyYRHDZWm8Ykyi7FRuwvIOQiyxvGFIQbQ",
+          github: "https://github.com/arjunpoudel754",
+          demo: "#projects"
+        },
+        {
+          title: "Personal Portfolio",
+          stack: "React • Tailwind CSS • Motion",
+          shortDesc: "Futuristic dark-themed developer portfolio with interactive showcase.",
+          fullDesc: "An interactive digital identity designed to showcase full-stack engineering, mobile app projects, multilingual background, and long-term vision.",
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrBCmtNkUEO_-V0k6jjxCzhGevbnbuSPsK1VuNkPK4BHOP3dc6udgE2AbOu9-YmUJTy1Dz8COqSSgzkFxunvMtb8ydsLjnBb4oSGg4N5UpNnOI-7_wFtnZBK-iSg2rellcHBOJMMiuAcFMRJfPYXlDKYHerMJWC6WgZsPfzX4du-SS-nn98d3hXlQ5DQSEbcab4n2emBVfm5s86LR8Qre_MDXTRxjLa2v6pjoo6XBhYl8bisjOeD1H246R2N",
+          github: "https://github.com/arjunpoudel754",
+          demo: "#home"
+        }
+      ];
+
+      document.getElementById("stat-projects").textContent = String(projects.length);
+
+      // Typing animation
+      const roles = ["B.Tech, CSE Student", "Full Stack Developer", "Mobile App Developer", "Responsive Site Designer", "Data Science Engineer"];
+      const typedEl = document.getElementById("typed-role");
+      let roleIdx = 0, charIdx = roles[0].length, isDeleting = true;
+      function tickTyping() {
+        const current = roles[roleIdx];
+        if (isDeleting) {
+          charIdx--;
+          typedEl.textContent = current.slice(0, charIdx);
+          if (charIdx <= 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(tickTyping, 320);
+            return;
+          }
+          setTimeout(tickTyping, 42);
+        } else {
+          charIdx++;
+          typedEl.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            isDeleting = true;
+            setTimeout(tickTyping, 1600);
+            return;
+          }
+          setTimeout(tickTyping, 75);
+        }
+      }
+      setTimeout(tickTyping, 1600);
+
+      // Mobile Project Card Carousel
+      let activeIdx = 0;
+      const slot = document.getElementById("mobile-project-card-slot");
+      const dotsEl = document.getElementById("carousel-dots");
+      function renderProject() {
+        const proj = projects[activeIdx];
+        slot.innerHTML = `
+          <div role="button" tabindex="0" class="rounded-md bg-surface-card border border-outline overflow-hidden flex flex-col cursor-pointer hover:border-neon-cyan">
+            <div class="h-44 overflow-hidden bg-surface-secondary">
+              <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">${proj.title}</h3>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-cyan">${proj.stack}</p>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted pt-1">${proj.shortDesc}</p>
+              <span data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-xs text-label-lg text-neon-cyan pt-2">
+                Explore Project <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        `;
+        slot.firstElementChild.addEventListener("click", () => openProjectModal(proj));
+
+        dotsEl.innerHTML = "";
+        projects.forEach((p, idx) => {
+          const d = document.createElement("button");
+          d.type = "button";
+          d.setAttribute("aria-label", `Select ${p.title}`);
+          d.className = `h-2.5 rounded-full transition-all ${idx === activeIdx ? "w-8 bg-neon-cyan" : "w-2.5 bg-outline"}`;
+          d.addEventListener("click", () => { activeIdx = idx; renderProject(); });
+          dotsEl.appendChild(d);
+        });
+      }
+      document.getElementById("carousel-prev")?.addEventListener("click", () => {
+        activeIdx = (activeIdx - 1 + projects.length) % projects.length;
+        renderProject();
+      });
+      document.getElementById("carousel-next")?.addEventListener("click", () => {
+        activeIdx = (activeIdx + 1) % projects.length;
+        renderProject();
+      });
+      renderProject();
+
+      // Modals
+      const projectModal = document.getElementById("project-modal");
+      function openProjectModal(proj) {
+        document.getElementById("project-modal-title").textContent = proj.title;
+        document.getElementById("project-modal-stack").textContent = proj.stack;
+        document.getElementById("project-modal-desc").textContent = proj.fullDesc;
+        document.getElementById("project-modal-image").src = proj.image;
+        document.getElementById("project-modal-image").alt = proj.title;
+        document.getElementById("project-modal-github").href = proj.github;
+        document.getElementById("project-modal-demo").href = proj.demo;
+        projectModal.showModal();
+      }
+      document.getElementById("project-modal-close")?.addEventListener("click", () => projectModal.close());
+
+      const resumeModal = document.getElementById("resume-modal");
+      document.getElementById("hero-view-cv")?.addEventListener("click", () => resumeModal.showModal());
+      document.getElementById("resume-modal-close")?.addEventListener("click", () => resumeModal.close());
+
+      // Contact form
+      document.getElementById("contact-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const subject = encodeURIComponent(document.getElementById("contact-subject").value.trim());
+        const body = encodeURIComponent(document.getElementById("contact-message").value.trim());
+        window.location.href = `mailto:arjunpoudel754@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      // Mobile menu
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const menuIcon = document.getElementById("mobile-menu-icon");
+      const menu = document.getElementById("mobile-menu");
+      menuBtn?.addEventListener("click", () => {
+        const isHidden = menu.classList.contains("hidden");
+        menu.classList.toggle("hidden", !isHidden);
+        menuBtn.setAttribute("aria-expanded", String(isHidden));
+        menuIcon.textContent = isHidden ? "close" : "menu";
+      });
+      document.querySelectorAll("[data-mobile-link]").forEach(link => {
+        link.addEventListener("click", () => {
+          menu.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuIcon.textContent = "menu";
+        });
+      });
+
+      // Scroll progress & Back-to-top
+      const scrollProgressEl = document.getElementById("scroll-progress");
+      const backToTopBtn = document.getElementById("back-to-top");
+      const timelineLine = document.getElementById("timeline-progress-line");
+      const achievementsSec = document.getElementById("achievements");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgressEl.style.width = `${docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0}%`;
+
+        if (scrollTop > 300) {
+          backToTopBtn.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+          backToTopBtn.classList.add("opacity-100", "translate-y-0");
+        } else {
+          backToTopBtn.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+          backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+        }
+
+        if (timelineLine && achievementsSec) {
+          const rect = achievementsSec.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.7 - rect.top) / Math.max(1, rect.height - 100)));
+          timelineLine.style.height = `${progress * 100}%`;
+        }
+      }, { passive: true });
+
+      backToTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      // Reveal & Language Bar Observer
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            entry.target.querySelectorAll(".lang-bar-fill").forEach((bar) => {
+              bar.style.width = `${bar.getAttribute("data-progress") || "0"}%`;
+            });
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal-on-scroll").forEach(el => revealObserver.observe(el));
+    })();
+  </script>
+
+
+</body></html>

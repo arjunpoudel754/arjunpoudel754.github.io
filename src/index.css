@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #080B16;
+  --color-surface-secondary: #0D1220;
+  --color-surface-card: #11182A;
+  --color-on-surface: #F1F5F9;
+  --color-on-surface-muted: #94A3B8;
+  --color-outline: #263149;
+  --color-electric-violet: #8B5CF6;
+  --color-on-electric-violet: #080B16;
+  --color-electric-violet-deep: #6D3BD7;
+  --color-on-electric-violet-deep: #FFFFFF;
+  --color-neon-cyan: #22D3EE;
+  --color-on-neon-cyan: #080B16;
+  --color-primary-container: #23005C;
+  --color-on-primary-container: #E9DDFF;
+  --color-secondary-container: #00363E;
+  --color-on-secondary-container: #A2EEFF;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 96px;
+  --spacing-section-mobile: 64px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes floatAlt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(9px) rotate(-3deg); }
+}
+
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+.animate-float-1 {
+  animation: floatAlt 4.2s ease-in-out infinite;
+}
+.animate-float-2 {
+  animation: floatReverse 4.8s ease-in-out infinite 0.5s;
+}
+.animate-float-3 {
+  animation: floatAlt 5.2s ease-in-out infinite 1s;
+}
+.animate-float-4 {
+  animation: floatReverse 4.5s ease-in-out infinite 1.4s;
+}
+.animate-float-5 {
+  animation: floatAlt 5.8s ease-in-out infinite 0.8s;
+}
+.typing-caret {
+  animation: blinkCaret 0.9s infinite;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lang-bar-fill {
+  transition: width 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+dialog::backdrop {
+  background: rgba(8, 11, 22, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-1,
+  .animate-float-2,
+  .animate-float-3,
+  .animate-float-4,
+  .animate-float-5,
+  .typing-caret {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .lang-bar-fill {
+    transition: none !important;
+  }
+}
