@@ -13,23 +13,23 @@ export default function Footer({ showBackToTop }) {
             </span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-6">
+          <div className="hidden sm:flex flex-col items-center gap-6 mr-10">
             <a
               href="https://github.com/arjunpoudel754"
               target="_blank"
               rel="noopener noreferrer"
               className="text-on-surface-muted hover:text-neon-cyan transition-colors"
             >
-              GitHub
+              arjunpoudel754@gmail.com
             </a>
-            <a
+            {/* <a
               href="https://www.linkedin.com/in/soe-myint-860b6b350/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-on-surface-muted hover:text-neon-cyan transition-colors"
             >
               LinkedIn
-            </a>
+            </a> */}
           </div>
         </div>
       </footer>
