@@ -95,6 +95,19 @@ export const SOFT_SKILLS = [
 
 export const ACHIEVEMENTS = [
   {
+    id: 'parul',
+    date: '2023 - 2027',
+    icon: 'school',
+    dotColor: 'violet',
+    side: 'right',
+    title: 'B.Tech CSE — Parul University',
+    mobileTitle: 'B.Tech CSE — Parul University',
+    description:
+      'Pursuing Computer Science and Engineering with a current CGPA of 8.3, building full-stack and mobile software alongside coursework.',
+    mobileDescription:
+      'Pursuing Computer Science and Engineering with a current CGPA of 8.3 alongside full-stack and mobile projects.',
+  },
+  {
     id: 'unlox',
     date: 'JUL 2026',
     icon: 'workspace_premium',
@@ -123,18 +136,19 @@ export const ACHIEVEMENTS = [
     linkLabel: 'View Certificate',
   },
   {
-    id: 'parul',
-    date: '2023 - 2027',
-    icon: 'school',
+    id: 'paper',
+    date: 'SEP 2026',
+    icon: 'auto_awesome',
     dotColor: 'cyan',
     side: 'left',
-    title: 'B.Tech CSE — Parul University',
-    mobileTitle: 'B.Tech CSE — Parul University',
+    title: 'Development of a Localized E-Learning Platform for MS Office Tools',
+    mobileTitle: 'Paper on Localized E-learning platform for MS Office',
     description:
-      'Pursuing Computer Science and Engineering with a current CGPA of 8.3, building full-stack and mobile software alongside coursework.',
-    mobileDescription:
-      'Pursuing Computer Science and Engineering with a current CGPA of 8.3 alongside full-stack and mobile projects.',
-  },
+      'This research shows how I designed and developed a platform for MS office tool in different languages.',
+    mobileDescription: 'Research Paper on development of localized platform for MS tools.',
+    link: 'https://bit.ly/4A3ygi2https://ijrti.org/viewfull.php?paper=IJRTI2609454',
+    linkLabel: 'Verify Paper',
+  },  
 ];
 
 export const PROJECTS = [

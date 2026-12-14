@@ -67,7 +67,7 @@ export function ProjectModal({ project, onClose }) {
           {/* Interactive Preview / Architecture Highlights Area */}
           <div className="rounded-2xl bg-surface-secondary border border-outline overflow-hidden mb-6">
             {showHighlights ? (
-              <div className="p-6 min-h-[224px] sm:min-h-[256px] flex flex-col justify-between gap-4 bg-gradient-to-br from-surface-secondary via-surface-card to-primary-container/30">
+              <div className="p-6 min-h-56 sm:min-h-64 flex flex-col justify-between gap-4 bg-linear-to-br from-surface-secondary via-surface-card to-primary-container/30">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs text-neon-cyan uppercase tracking-wider">
                     Interactive Architecture Overview
@@ -375,7 +375,7 @@ export function ResumeModal({ isOpen, onClose }) {
               >
                 -
               </button>
-              <span className="font-mono text-xs text-on-surface-muted px-1.5 min-w-[46px] text-center">
+              <span className="font-mono text-xs text-on-surface-muted px-1.5 min-w-11.5 text-center">
                 {Math.round(zoom * 100)}%
               </span>
               <button
@@ -392,7 +392,7 @@ export function ResumeModal({ isOpen, onClose }) {
           <a
             href={RESUME_PDF_URL}
             download="SoeMyint_Resume.pdf"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-gradient-to-r from-electric-violet-deep to-electric-violet text-on-electric-violet-deep text-sm font-semibold cursor-pointer hover:opacity-95"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-linear-to-r from-electric-violet-deep to-electric-violet text-on-electric-violet-deep text-sm font-semibold cursor-pointer hover:opacity-95"
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">
               download
@@ -429,7 +429,7 @@ export function ResumeModal({ isOpen, onClose }) {
               <a
                 href={RESUME_PDF_URL}
                 download="SoeMyint_Resume.pdf"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-gradient-to-r from-electric-violet-deep to-electric-violet text-on-electric-violet-deep text-sm font-semibold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-linear-to-r from-electric-violet-deep to-electric-violet text-on-electric-violet-deep text-sm font-semibold"
               >
                 <span className="material-symbols-outlined text-base" aria-hidden="true">
                   download
